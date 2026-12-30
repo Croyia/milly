@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mileage for taxes, made easy. Milly is free to use. Leave your email and we'll tell you when she's ready for iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Milly: Mileage Logger">
+<meta property="og:url" content="https://croyia.github.io/milly/waitlist.html">
+<meta property="og:title" content="Forgot to track your miles again?">
+<meta property="og:description" content="Milly makes mileage for taxes easy, and she's free to use. Join the list and we'll tell you when she's ready for iPhone.">
+<meta property="og:image" content="https://croyia.github.io/milly/waitlist/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Milly the snail driving a blue car down a country road">
+<meta name="twitter:card" content="summary_large_image">
+<title>Milly: Mileage Logger</title>
+<style>
+:root { color-scheme: light dark; --page: #FDFDFE; --card: #FFFFFF; --ink: #14181F; --soft: #56606F; --sky: #E5F4FF; --blue: #0099FF; --deep: #0074CC; --link: #0068B3; --note-day: #FFE58A; --day-ink: #14181F; --deep-text: #005A9E; --day-soft: #3B4654; --edge: #6A7686; --go: #16A34A; --go-edge: #11803A; --wrong: #A31515; --white: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root { --page: #0B111C; --card: #151E2D; --ink: #F4F7FC; --soft: #AEB9CA; --sky: #17324F; --link: #6CC4FF; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.1875rem/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 7vw, 3.25rem); }
+a { color: var(--link); }
+.wide { max-width: 1080px; margin: 0 auto; padding: 72px 20px; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+.hero { position: relative; overflow: hidden; background: #BFE8FF url(waitlist/sky.png) center / 100% 100%; color: var(--day-ink); }
+.pitch { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 20px 20px 0; text-align: center; }
+.name { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 700; }
+.name img { width: 48px; height: 48px; border-radius: 12px; }
+h1 { margin-bottom: 14px; font-size: clamp(2.5rem, 11vw, 5rem); font-weight: 800; }
+.how { margin-bottom: 18px; font-size: 1.25rem; font-weight: 500; }
+.ticket { max-width: 480px; margin: 0 auto; filter: drop-shadow(0 10px 18px rgb(0 60 110 / 0.22)); }
+.offer { padding: 16px 20px 20px; border-radius: 28px 28px 0 0; background: var(--deep); color: var(--white); --cut: 0 100%; --other: 100% 100%; }
+.claim { padding: 20px 20px 24px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, #9DB4C8 60%, transparent 0) 20px 0 / 16px 2px repeat-x var(--white); --cut: 0 0; --other: 100% 0; }
+.offer, .claim { -webkit-mask: radial-gradient(circle 13px at var(--cut), transparent 97%, #000), radial-gradient(circle 13px at var(--other), transparent 97%, #000); -webkit-mask-composite: source-in; mask: radial-gradient(circle 13px at var(--cut), transparent 97%, #000) intersect, radial-gradient(circle 13px at var(--other), transparent 97%, #000); }
+.only { display: inline-block; padding: 3px 14px; border-radius: 16px; background: var(--note-day); color: var(--day-ink); font-size: 1.0625rem; font-weight: 700; }
+.off { margin: 6px 0 2px; font-size: min(19vw, 5.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.what { font-size: 1.3125rem; font-weight: 700; line-height: 1.3; }
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+input { width: 100%; min-height: 60px; padding: 12px 20px; border: 2px solid var(--edge); border-radius: 30px; background: var(--white); color: var(--day-ink); color-scheme: light; font: inherit; text-align: center; }
+input[aria-invalid="true"] { border-color: var(--wrong); }
+.send, .back { display: block; width: 100%; min-height: 64px; margin-top: 12px; padding: 14px 24px; border: 0; border-radius: 32px; font: inherit; font-size: 1.3125rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+.send { background: var(--go); box-shadow: 0 5px 0 var(--go-edge); color: var(--white); }
+.send:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--go-edge); }
+.send[aria-disabled="true"] { opacity: 0.75; cursor: progress; }
+.wrong { margin-top: 8px; color: var(--wrong); font-weight: 700; }
+.promise a { color: var(--deep-text); }
+.promise { margin-top: 18px; color: var(--day-soft); font-size: 1.0625rem; text-wrap: balance; }
+.done h2 { margin-bottom: 8px; font-size: 1.75rem; }
+.done h2:focus { outline: none; }
+.done p { overflow-wrap: anywhere; }
+.done .back { min-height: 56px; background: #E5F4FF; color: var(--day-ink); font-size: 1.1875rem; }
+
+.ride { --size: 0.9; position: relative; height: calc(410px * var(--size)); }
+.scene { position: absolute; bottom: 0; left: 0; width: calc(100% / var(--size)); height: 530px; transform: scale(var(--size)); transform-origin: left bottom; }
+.strip { position: absolute; left: 0; width: calc(100% + 804px); background-repeat: repeat-x; background-size: 804px 100%; animation: onward linear infinite; }
+.clouds { top: 122px; height: 200px; background-image: url(waitlist/clouds.png); animation-duration: 60s; }
+.far { top: 200px; height: 160px; background-image: url(waitlist/far.png); animation-duration: 30s; }
+.mid { top: 180px; height: 185px; background-image: url(waitlist/mid.png); animation-duration: 15s; }
+.road { top: 318px; height: 146px; background-image: url(waitlist/road.png); animation-duration: 6s; }
+.near { top: 432px; height: 98px; background-image: url(waitlist/near.png); animation-duration: 4s; }
+.stage, .car, .lean, .nod { position: absolute; top: 0; width: 402px; height: 530px; }
+.stage { left: calc(50% - 205px); }
+.car, .lean, .nod { left: 0; }
+.stage img { position: absolute; }
+.car { animation: bob 0.75s ease-in-out infinite alternate; }
+.lean { transform-origin: 200px 350px; animation: lean 1.5s ease-in-out infinite alternate; }
+.nod { transform-origin: 209px 226px; animation: nod 1.7s ease-in-out infinite alternate; }
+.scarf { transform-origin: 82px 29px; animation: flap 0.5s ease-in-out infinite alternate; }
+.wheel { animation: spin 1.43s linear infinite; }
+.eyes { animation: blink 3.6s linear infinite; }
+@keyframes onward { to { transform: translateX(-804px); } }
+@keyframes bob { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
+@keyframes lean { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes nod { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@keyframes flap { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
+
+.money { text-align: center; }
+.money .amount { margin: 8px 0; color: var(--link); font-size: min(25vw, 11rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.money .lead { max-width: 640px; margin: 0 auto; font-size: clamp(1.375rem, 5vw, 1.875rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.small { max-width: 640px; margin: 20px auto 0; color: var(--soft); font-size: 1.0625rem; }
+
+.cards { display: grid; gap: 20px; margin-top: 32px; }
+.card { overflow: hidden; padding: 28px 24px 0; border-radius: 32px; background: var(--sky); }
+.card h3 { margin-bottom: 6px; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.15; }
+.card p { margin-bottom: 24px; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 814; border-radius: 24px 24px 0 0; background: var(--white); object-fit: cover; object-position: left top; }
+.card.full img { padding: 20px 0 0 20px; }
+.example { padding-top: 14px; color: var(--soft); font-size: 1.0625rem; }
+
+.free ul { display: grid; gap: 4px 40px; margin: 24px 0; padding: 0; list-style: none; }
+.free li { padding: 14px 0 14px 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%230099FF'/%3E%3Cpath d='M8 14.5l4 4 8-8.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 14px / 28px no-repeat; font-size: 1.3125rem; font-weight: 600; }
+.free { padding-top: 0; }
+
+.end { padding: 72px 20px; background: var(--deep); color: var(--white); text-align: center; }
+.end h2 { max-width: 700px; margin: 0 auto 28px; }
+.end .back { max-width: 420px; margin: 0 auto; background: var(--white); color: var(--day-ink); }
+.end :focus-visible { outline-color: var(--white); }
+footer { padding: 24px 20px 40px; color: var(--soft); font-size: 1.0625rem; text-align: center; }
+footer a { display: inline-block; padding: 12px; }
+
+@media (min-width: 760px) {
+  .pitch { padding-top: 32px; }
+  .wide { padding: 104px 32px; }
+  .free { padding-top: 0; }
+  .ride { --size: 1.1; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card.full { display: grid; grid-column: 1 / -1; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; padding: 0 0 0 24px; }
+  .card.full img { height: 340px; aspect-ratio: auto; margin-top: 32px; border-radius: 24px 0 0 0; object-position: left top; }
+  .free ul { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="pitch">
+<p class="name"><img src="waitlist/icon.png" alt="">Milly: Mileage Logger</p>
+<h1>Forgot to track your miles again?</h1>
+<p class="how">Milly makes mileage for taxes easy.</p>
+
+<div class="ticket">
+<div class="offer">
+<p class="only">Coming to iPhone</p>
+<p class="off">Free</p>
+<p class="what">with no drive limit</p>
+</div>
+<div class="claim">
+<form id="join" action="https://app.kit.com/forms/10405248/subscriptions" method="post" novalidate>
+<label for="email">Your email</label>
+<input id="email" name="email_address" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="wrong">
+<p class="wrong" id="wrong" role="alert" hidden></p>
+<button class="send" id="send">Join the free list</button>
+</form>
+
+<div class="done" id="done" hidden>
+<h2 id="done-title" tabindex="-1">Check your email</h2>
+<p>We sent a message to <strong id="sent-to"></strong>. Tap the button in it, and you're on the list. We'll write when Milly is ready.</p>
+<button class="back" id="again" type="button">Use another email</button>
+</div>
+</div>
+</div>
+<p class="promise">For iPhone. One email to confirm, one when Milly is ready. Leave the list at any time. <a href="privacy.html#waiting-list">How we use your email</a>. <a href="https://kit.com" rel="nofollow noopener">Built with Kit</a></p>
+</div>
+
+<div class="ride" aria-hidden="true"><div class="scene">
+<div class="strip clouds"></div>
+<div class="strip far"></div>
+<div class="strip mid"></div>
+<div class="strip road"></div>
+<div class="stage">
+<img src="waitlist/shadow.png" alt="" style="left:48px;top:416px;width:316px;height:24px">
+<div class="car">
+<img src="waitlist/seat.png" alt="" style="left:98px;top:280px;width:166px;height:68px">
+<div class="lean">
+<div class="nod"><img src="waitlist/feelers.png" alt="" style="left:152px;top:138px;width:118px;height:84px"></div>
+<img src="waitlist/body.png" alt="" style="left:32px;top:186px;width:250px;height:174px">
+<img class="eyes" src="waitlist/eyes.png" alt="" style="left:178px;top:232px;width:78px;height:34px">
+<img class="scarf" src="waitlist/scarf.png" alt="" style="left:56px;top:266px;width:98px;height:58px">
+<img src="waitlist/band.png" alt="" style="left:112px;top:274px;width:182px;height:60px">
+</div>
+<img src="waitlist/car.png" alt="" style="left:54px;top:272px;width:306px;height:130px">
+<img class="wheel" src="waitlist/wheel.png" alt="" style="left:93px;top:365.4px;width:64px;height:64px">
+<img class="wheel" src="waitlist/wheel.png" alt="" style="left:258.6px;top:365.4px;width:64px;height:64px">
+</div>
+</div>
+<div class="strip near"></div>
+</div></div>
+</section>
+
+<section class="wide money">
+<h2>100 work miles a week could be worth</h2>
+<p class="amount">$3,978</p>
+<p class="lead">in tax deductions a year. The drives you forget add nothing.</p>
+<p class="small">For self-employed people in the US, at the 2027 rate of 76.5 cents a mile. A deduction lowers the income you may pay tax on, so it isn't the same as money back. Most US employees can't deduct work miles.</p>
+</section>
+
+<section class="wide" style="padding-top:0">
+<h2>Milly does the math</h2>
+<div class="cards">
+<div class="card"><h3>Work or personal? Just slide</h3><p>Right for work, left for personal.</p><picture><source media="(prefers-reduced-motion: reduce)" srcset="waitlist/slide.jpg"><img src="waitlist/slide.gif" width="760" height="619" loading="lazy" alt="A 21.7 mile drive in Milly. The slider moves right to Work, and a $16 deduction appears."></picture></div>
+<div class="card"><h3>See what your miles are worth</h3><p>Every work drive adds to your total.</p><img src="waitlist/worth.jpg" alt="Milly's report: a tax deduction of $3,868 from 249 work drives, with a bar for each month."></div>
+<div class="card full"><div><h3>Tax time? Your log is ready</h3><p>Send a PDF or a spreadsheet to your accountant, or to yourself.</p></div><img src="waitlist/log.jpg" alt="A mileage log with the date, places, reason, miles and deduction of each drive."></div>
+</div>
+<p class="example">Pictures show example drives.</p>
+</section>
+
+<section class="wide free">
+<h2>Free to use, with no drive limit</h2>
+<ul>
+<li>Start and end as many drives as you like</li>
+<li>Send your tax log at any time</li>
+<li>No account needed</li>
+<li>We can't see your drives</li>
+</ul>
+<p>Want Milly to track your drives automatically? That's Milly Pro, an optional paid plan.</p>
+</section>
+
+<section class="end">
+<h2>Never lose track of your work miles again</h2>
+<a class="back" id="to-top" href="#email">Join the free list</a>
+</section>
+</main>
+<footer><a href="privacy.html">Privacy</a><a href="mailto:millymileagelogger@gmail.com">Write to us</a></footer>
+
+<script>
+const find = (id) => document.getElementById(id);
+const [form, email, wrong, send, done] = ['join', 'email', 'wrong', 'send', 'done'].map(find);
+const READY = send.textContent;
+const LOOKS_LIKE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TRY_AGAIN = 'That didn\'t work. Check your internet and tap the button again.';
+let sending = false;
+
+const say = (words, isEmail = true) => {
+  wrong.textContent = words;
+  wrong.hidden = !words;
+  email.setAttribute('aria-invalid', String(!!words && isEmail));
+};
+const problemWith = (typed) => (!typed ? 'Type your email first.' : LOOKS_LIKE_EMAIL.test(typed) ? '' : 'That email doesn\'t look right. It should look like name@example.com.');
+const BAD_EMAIL = problemWith('?');
+const isKitPage = (url) => /(^|\.)(kit|convertkit)\.com$/.test(new URL(url).hostname);
+const join = async () => {
+  const answer = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+  if (!answer.ok) throw new Error(answer.status);
+  return answer.json();
+};
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (sending) return;
+  const typed = email.value.trim();
+  const problem = problemWith(typed);
+  say(problem);
+  if (problem) return email.focus();
+  sending = true;
+  send.setAttribute('aria-disabled', 'true');
+  send.textContent = 'Sending…';
+  try {
+    const { status, url, errors } = await join();
+    if (status === 'quarantined' && isKitPage(url)) return location.assign(url);
+    if (status !== 'success') {
+      const badEmail = !!errors?.fields?.includes('email_address');
+      say(badEmail ? BAD_EMAIL : TRY_AGAIN, badEmail);
+      return email.focus();
+    }
+    find('sent-to').textContent = typed;
+    form.hidden = true;
+    done.hidden = false;
+    find('done-title').focus();
+  } catch {
+    say(TRY_AGAIN, false);
+  } finally {
+    sending = false;
+    send.removeAttribute('aria-disabled');
+    send.textContent = READY;
+  }
+});
+email.addEventListener('input', () => wrong.hidden || say(''));
+find('to-top').addEventListener('click', (event) => {
+  event.preventDefault();
+  const next = done.hidden ? email : find('done-title');
+  next.focus({ preventScroll: true });
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+find('again').addEventListener('click', () => {
+  done.hidden = true;
+  form.hidden = false;
+  email.focus();
+  email.select();
+});
+</script>
+</body>
+</html>
