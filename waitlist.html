@@ -19,6 +19,7 @@
 :root { color-scheme: light dark; --page: #FDFDFE; --card: #FFFFFF; --ink: #14181F; --soft: #56606F; --sky: #E5F4FF; --blue: #0099FF; --deep: #0074CC; --link: #0068B3; --note-day: #FFE58A; --day-ink: #14181F; --deep-text: #005A9E; --day-soft: #3B4654; --edge: #6A7686; --go: #16A34A; --go-edge: #11803A; --wrong: #A31515; --white: #FFFFFF; }
 @media (prefers-color-scheme: dark) { :root { --page: #0B111C; --card: #151E2D; --ink: #F4F7FC; --soft: #AEB9CA; --sky: #17324F; --link: #6CC4FF; } }
 * { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.1875rem/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
 h1, h2, h3, p { margin: 0; }
@@ -28,15 +29,15 @@ a { color: var(--link); }
 .wide { max-width: 1080px; margin: 0 auto; padding: 72px 20px; }
 :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
 
-.hero { position: relative; overflow: hidden; background: #BFE8FF url(waitlist/sky.png) center / 100% 100%; color: var(--day-ink); }
-.pitch { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 20px 20px 0; text-align: center; }
-.name { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 700; }
-.name img { width: 48px; height: 48px; border-radius: 12px; }
-h1 { margin-bottom: 14px; font-size: clamp(2.5rem, 11vw, 5rem); font-weight: 800; }
-.how { margin-bottom: 18px; font-size: 1.25rem; font-weight: 500; }
+.hero { position: relative; overflow: hidden; overflow: clip; background: #BFE8FF url(waitlist/sky.png) center / 100% 100%; color: var(--day-ink); }
+.pitch { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 14px 20px 0; text-align: center; }
+.name { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 700; }
+.name img { width: 40px; height: 40px; border-radius: 10px; }
+h1 { margin-bottom: 8px; font-size: clamp(2.5rem, 11vw, 5rem); font-weight: 800; }
+.how { margin-bottom: 14px; font-size: 1.25rem; font-weight: 500; }
 .ticket { max-width: 480px; margin: 0 auto; filter: drop-shadow(0 10px 18px rgb(0 60 110 / 0.22)); }
-.offer { padding: 16px 20px 20px; border-radius: 28px 28px 0 0; background: var(--deep); color: var(--white); --cut: 0 100%; --other: 100% 100%; }
-.claim { padding: 20px 20px 24px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, #9DB4C8 60%, transparent 0) 20px 0 / 16px 2px repeat-x var(--white); --cut: 0 0; --other: 100% 0; }
+.offer { padding: 12px 20px 16px; border-radius: 28px 28px 0 0; background: var(--deep); color: var(--white); --cut: 0 100%; --other: 100% 100%; }
+.claim { padding: 14px 20px 20px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, #9DB4C8 60%, transparent 0) 20px 0 / 16px 2px repeat-x var(--white); --cut: 0 0; --other: 100% 0; }
 .offer, .claim { -webkit-mask: radial-gradient(circle 13px at var(--cut), transparent 97%, #000), radial-gradient(circle 13px at var(--other), transparent 97%, #000); -webkit-mask-composite: source-in; mask: radial-gradient(circle 13px at var(--cut), transparent 97%, #000) intersect, radial-gradient(circle 13px at var(--other), transparent 97%, #000); }
 .only { display: inline-block; padding: 3px 14px; border-radius: 16px; background: var(--note-day); color: var(--day-ink); font-size: 1.0625rem; font-weight: 700; }
 .off { margin: 6px 0 2px; font-size: min(19vw, 5.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
@@ -51,6 +52,11 @@ input[aria-invalid="true"] { border-color: var(--wrong); }
 .wrong { margin-top: 8px; color: var(--wrong); font-weight: 700; }
 .promise a { color: var(--deep-text); }
 .promise { margin-top: 18px; color: var(--day-soft); font-size: 1.0625rem; text-wrap: balance; }
+.more { margin: 10px -20px 0; padding: 16px 20px 12px; background: linear-gradient(rgb(191 232 255 / 0), #BFE8FF 16px); }
+.more a { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 24px; border-radius: 28px; background: var(--white); box-shadow: 0 4px 14px rgb(0 60 110 / 0.2); color: var(--day-ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.more svg { flex: none; animation: nudge 0.9s ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+@media (min-height: 36em) { .more { position: sticky; bottom: 0; } }
 .done h2 { margin-bottom: 8px; font-size: 1.75rem; }
 .done h2:focus { outline: none; }
 .done p { overflow-wrap: anywhere; }
@@ -81,7 +87,7 @@ input[aria-invalid="true"] { border-color: var(--wrong); }
 @keyframes flap { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.12); } }
-@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .scene *, .more svg { animation: none !important; } }
 
 .money { text-align: center; }
 .money .amount { margin: 8px 0; color: var(--link); font-size: min(25vw, 11rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -117,6 +123,15 @@ footer a { display: inline-block; padding: 12px; }
   .card.full img { height: 340px; aspect-ratio: auto; margin-top: 32px; border-radius: 24px 0 0 0; object-position: left top; }
   .free ul { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 759px) and (max-height: 650px) {
+  .pitch { padding-top: 8px; }
+  .name { margin-bottom: 4px; }
+  .offer { padding: 8px 20px 12px; }
+}
+@media (min-width: 760px) and (max-height: 850px) {
+  .pitch { max-width: 920px; padding-top: 24px; }
+  h1 { font-size: 3rem; }
+}
 </style>
 </head>
 <body>
@@ -149,6 +164,7 @@ footer a { display: inline-block; padding: 12px; }
 </div>
 </div>
 <p class="promise">For iPhone. One email to confirm, one when Milly is ready. Leave the list at any time. <a href="privacy.html#waiting-list">How we use your email</a>. <a href="https://kit.com" rel="nofollow noopener">Built with Kit</a></p>
+<div class="more"><a id="more" href="#worth">See what your miles are worth<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0074CC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 10.5l6 6 6-6"/></svg></a></div>
 </div>
 
 <div class="ride" aria-hidden="true"><div class="scene">
@@ -176,7 +192,7 @@ footer a { display: inline-block; padding: 12px; }
 </div></div>
 </section>
 
-<section class="wide money">
+<section class="wide money" id="worth">
 <h2>100 work miles a week could be worth</h2>
 <p class="amount">$3,978</p>
 <p class="lead">in tax deductions a year. The drives you forget add nothing.</p>
