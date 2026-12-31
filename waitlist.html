@@ -94,6 +94,10 @@ input[aria-invalid="true"] { border-color: var(--wrong); }
 .money { text-align: center; }
 .money .amount { margin: 8px 0; color: var(--link); font-size: min(25vw, 11rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .money .lead { max-width: 640px; margin: 0 auto; font-size: clamp(1.375rem, 5vw, 1.875rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.abroad { max-width: 640px; margin: 32px auto 0; padding: 24px 20px; border-radius: 28px; background: var(--sky); font-size: 1.25rem; text-wrap: balance; }
+.abroad h3 { margin: 0 0 6px; }
+.abroad b { white-space: nowrap; }
+.abroad .small { margin-top: 10px; color: var(--ink); }
 .small { max-width: 640px; margin: 20px auto 0; color: var(--soft); font-size: 1.0625rem; }
 
 .cards { display: grid; gap: 20px; margin-top: 32px; }
@@ -199,6 +203,11 @@ footer a { display: inline-block; padding: 12px; }
 <p class="amount">$3,978</p>
 <p class="lead">in tax deductions a year. The drives you forget add nothing.</p>
 <p class="small">For self-employed people in the US, at the 2027 rate of 76.5 cents a mile. A deduction lowers the income you may pay tax on, so it isn't the same as money back. Most US employees can't deduct work miles.</p>
+<div class="abroad">
+<h3>In Australia?</h3>
+<p>100 work km a week could be worth <b>$4,550</b> in tax deductions a year.</p>
+<p class="small">At 91 cents a kilometre, for July 2026 to June 2027. This is the cents per kilometre method, for up to 5,000 work km a year in your own car. It isn't a 12&#8209;week logbook.</p>
+</div>
 </section>
 
 <section class="wide" style="padding-top:0">
